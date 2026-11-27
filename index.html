@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>শুভ জন্মদিন সোহানী ❤️ | আজ তোমার বিশেষ দিন</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Hind Siliguri & Galada -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 48%, #fffbeb 100%);
+            color: #4a044e;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .romantic-title {
+            font-family: 'Galada', cursive;
+        }
+
+        /* Floating Hearts & Petals Background */
+        #floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.75;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.85); opacity: 0; }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* Gold Shimmer Text */
+        .gold-gradient-text {
+            background: linear-gradient(to right, #b45309, #f59e0b, #d97706, #b45309);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Pink & Gold Glass Card */
+        .luxury-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 15px 35px -5px rgba(236, 72, 153, 0.16), 0 8px 15px -6px rgba(217, 119, 6, 0.12);
+        }
+
+        /* Entry Screen Overlay */
+        #entry-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: radial-gradient(circle at center, #fdf2f8 0%, #fbcfe8 60%, #f9a8d4 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        #entry-screen.hidden-screen {
+            opacity: 0;
+            transform: scale(1.08);
+            pointer-events: none;
+        }
+
+        /* Gift Box Bounce & Glow */
+        .gift-box-btn {
+            animation: pulseGift 2s infinite ease-in-out;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .gift-box-btn:active {
+            transform: scale(0.92);
+        }
+
+        @keyframes pulseGift {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+                filter: drop-shadow(0 10px 20px rgba(219, 39, 119, 0.35));
+            }
+            50% {
+                transform: translateY(-10px) scale(1.05);
+                filter: drop-shadow(0 18px 28px rgba(217, 119, 6, 0.45));
+            }
+        }
+
+        /* Interactive Birthday Cake */
+        .cake-stage {
+            position: relative;
+            width: 240px;
+            height: 210px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .plate {
+            width: 230px;
+            height: 14px;
+            background: linear-gradient(to right, #e5e7eb, #ffffff, #d1d5db);
+            border-radius: 50px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+            border-bottom: 3px solid #f59e0b;
+        }
+
+        .cake-bottom {
+            width: 190px;
+            height: 62px;
+            background: linear-gradient(to right, #f472b6, #ec4899, #db2777);
+            border-radius: 14px 14px 6px 6px;
+            position: relative;
+            box-shadow: inset 0 -6px 10px rgba(131, 24, 67, 0.25);
+        }
+
+        .cake-bottom::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 18px;
+            background: #fff1f2;
+            border-radius: 14px 14px 20px 20px;
+        }
+
+        .cake-top {
+            width: 145px;
+            height: 52px;
+            background: linear-gradient(to right, #fbcfe8, #f9a8d4, #f472b6);
+            border-radius: 14px 14px 4px 4px;
+            position: relative;
+            margin-bottom: -2px;
+            z-index: 2;
+        }
+
+        .cake-top::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 16px;
+            background: #ffffff;
+            border-radius: 14px 14px 18px 18px;
+        }
+
+        .cake-pearls {
+            position: absolute;
+            bottom: 4px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 3;
+        }
+
+        .pearl {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
+        }
+
+        .candles-row {
+            display: flex;
+            gap: 22px;
+            margin-bottom: -2px;
+            z-index: 4;
+        }
+
+        .candle {
+            width: 10px;
+            height: 36px;
+            background: repeating-linear-gradient(45deg, #ffffff, #ffffff 4px, #fbbf24 4px, #fbbf24 8px);
+            border-radius: 4px 4px 1px 1px;
+            position: relative;
+        }
+
+        .wick {
+            width: 2px;
+            height: 6px;
+            background: #374151;
+            position: absolute;
+            top: -6px;
+            left: 4px;
+        }
+
+        .flame {
+            width: 12px;
+            height: 18px;
+            background: radial-gradient(ellipse at bottom, #ffffff 10%, #fde047 45%, #f97316 85%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            position: absolute;
+            top: -22px;
+            left: -1px;
+            animation: flicker 0.6s infinite alternate ease-in-out;
+            box-shadow: 0 0 12px #fbbf24, 0 0 24px #f59e0b;
+            transform-origin: bottom center;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .flame.blown-out {
+            opacity: 0;
+            transform: scale(0.1) translateY(-10px);
+        }
+
+        .smoke {
+            position: absolute;
+            top: -24px;
+            left: 2px;
+            width: 6px;
+            height: 18px;
+            background: rgba(156, 163, 175, 0.55);
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke.rising {
+            animation: smokeRise 1.5s ease-out forwards;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.08, 0.95) rotate(2deg); }
+            100% { transform: scale(0.96, 1.05) rotate(-1deg); }
+        }
+
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-28px) scale(2.2); }
+        }
+
+        /* Flip / Promise Cards */
+        .promise-card {
+            perspective: 1000px;
+            height: 170px;
+            cursor: pointer;
+        }
+
+        .promise-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .promise-card.flipped .promise-inner {
+            transform: rotateY(180deg);
+        }
+
+        .promise-front, .promise-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .promise-front {
+            background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 100%);
+            border: 1.5px solid #f9a8d4;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.12);
+        }
+
+        .promise-back {
+            background: linear-gradient(135deg, #be185d 0%, #db2777 60%, #d97706 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 1.5px solid #fde68a;
+            box-shadow: 0 10px 25px rgba(190, 24, 93, 0.25);
+        }
+
+        .reveal-section {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- তোমার নিজের এডিট করা গান (GitHub-এ index.html এর সাথে একই ফোল্ডারে song.mp3 নামে আপলোড করবে) -->
+    <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+    <!-- Floating Hearts & Petals Background -->
+    <div id="floating-bg"></div>
+
+    <!-- Floating Music Play/Pause Button -->
+    <button id="music-toggle" onclick="toggleMusic()" aria-label="মিউজিক চালু বা বন্ধ করুন"
+        class="fixed top-4 right-4 z-40 hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 backdrop-blur-md border border-amber-400 shadow-lg text-pink-700 text-xs font-semibold active:scale-95 transition">
+        <span id="music-icon" class="text-base">🎵</span>
+        <span id="music-label">গান চলছে</span>
+    </button>
+
+    <!-- 1. Gift Box Entry Overlay -->
+    <div id="entry-screen" class="px-6 text-center">
+        <div class="max-w-sm w-full luxury-card rounded-3xl p-8 relative overflow-hidden">
+            <div class="absolute top-3 left-4 text-amber-400 text-xl animate-pulse">✨</div>
+            <div class="absolute bottom-3 right-4 text-pink-400 text-xl animate-pulse">✨</div>
+
+            <!-- এখানে নাম বা উপরের ব্যাজ বদলাতে পারো -->
+            <span class="inline-block px-4 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-semibold tracking-wide mb-4 border border-pink-200">
+                শুধুমাত্র আমার সোহানীর জন্য 💝
+            </span>
+
+            <h1 class="romantic-title text-3xl sm:text-4xl text-pink-900 leading-snug mb-3">
+                তোমার জন্য একটি বিশেষ সারপ্রাইজ আছে সোহানী...
+            </h1>
+            
+            <p class="text-pink-700/80 text-sm mb-7">
+                নিচের গিফট বক্সটিতে ট্যাপ করে খুলে দেখো ❤️
+            </p>
+
+            <!-- Interactive Gift Box Button -->
+            <button onclick="openSurprise()" class="gift-box-btn mx-auto flex flex-col items-center justify-center focus:outline-none group">
+                <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-pink-500 via-rose-500 to-amber-500 p-1 shadow-xl">
+                    <div class="w-full h-full bg-white/95 rounded-[20px] flex items-center justify-center text-6xl group-hover:scale-105 transition">
+                        🎁
+                    </div>
+                </div>
+                <span class="mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-600 to-amber-500 text-white font-semibold text-sm shadow-md">
+                    খুলে দেখো ❤️
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Birthday Content -->
+    <main id="main-content" class="relative z-10 max-w-lg mx-auto px-4 pt-12 pb-20 space-y-10 hidden">
+
+        <!-- 2. Hero Section -->
+        <header class="text-center space-y-3 reveal-section">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-amber-300 shadow-sm text-amber-700 text-xs font-semibold">
+                <span>👑</span>
+                <span>আমার সোহানীর বিশেষ দিন</span>
+                <span>👑</span>
+            </div>
+
+            <!-- এখানে হেডিং মেসেজ বদলাতে পারো -->
+            <h1 class="romantic-title text-4xl sm:text-5xl text-pink-800 leading-tight pt-1">
+                শুভ জন্মদিন <span class="gold-gradient-text">সোহানী!</span> 🎂✨
+            </h1>
+
+            <p class="text-pink-900/85 text-base sm:text-lg max-w-md mx-auto leading-relaxed">
+                আজকের এই সুন্দর দিনে আমার সোহানীর মুখে যেন সারাক্ষণ এমন মিষ্টি হাসি লেগে থাকে।
+            </p>
+        </header>
+
+        <!-- 3. Interactive Birthday Cake Section -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-8 text-center reveal-section">
+            <h2 class="romantic-title text-3xl text-pink-900 mb-1">
+                জন্মদিনের বিশেষ কেক 🎂
+            </h2>
+            <p id="cake-subtitle" class="text-xs sm:text-sm text-pink-700/80 mb-6">
+                মনে মনে সুন্দর একটা উইশ করে নিচের বাটনে ট্যাপ করে মোমবাতি নেভাও!
+            </p>
+
+            <!-- Pink & Gold Cake with 3 Glowing Candles -->
+            <div class="cake-stage my-2" id="cake-container">
+                <div class="candles-row">
+                    <div class="candle">
+                        <div class="wick"></div>
+                        <div class="flame" id="flame-1"></div>
+                        <div class="smoke" id="smoke-1"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="wick"></div>
+                        <div class="flame" id="flame-2"></div>
+                        <div class="smoke" id="smoke-2"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="wick"></div>
+                        <div class="flame" id="flame-3"></div>
+                        <div class="smoke" id="smoke-3"></div>
+                    </div>
+                </div>
+                <div class="cake-top">
+                    <div class="cake-pearls">
+                        <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+                    </div>
+                </div>
+                <div class="cake-bottom">
+                    <div class="cake-pearls">
+                        <span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span><span class="pearl"></span>
+                    </div>
+                </div>
+                <div class="plate"></div>
+            </div>
+
+            <!-- Blow Candle Button -->
+            <div class="mt-7">
+                <button id="blow-btn" onclick="blowCandles()"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-semibold text-base shadow-lg shadow-pink-500/30 active:scale-95 transition-all flex items-center justify-center gap-2 mx-auto">
+                    <span> এখানে চাপ দিয়ে মোমবাতি নেভাও 🎂</span>
+                </button>
+            </div>
+
+            <!-- মোমবাতি নেভানোর পরের মেসেজ (এখানে চাইলে নিজের মতো লিখতে পারো) -->
+            <div id="wish-granted-msg" class="hidden mt-5 p-4 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border border-amber-300 text-pink-900 font-medium text-sm">
+                🎉 মাশাআল্লাহ! আল্লাহ তোমার মনের সব নেক আশা আর স্বপ্ন পূরণ করুন সোহানী! আমিন ❤️✨
+            </div>
+        </section>
+
+        <!-- 4. Customizable Love & Birthday Letter Section -->
+        <!-- এখানে তোমার নিজের মেসেজ বা চিঠি বদলাতে পারো -->
+        <section class="luxury-card rounded-3xl p-6 sm:p-8 relative overflow-hidden reveal-section">
+            <div class="flex items-center justify-between border-b border-pink-200/80 pb-4 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-10 h-10 rounded-full bg-pink-100 border border-amber-300 flex items-center justify-center text-xl">
+                        💌
+                    </span>
+                    <div>
+                        <h2 class="romantic-title text-2xl text-pink-900">সোহানী তোমার জন্য ছোট্ট চিঠি পুরোটা পড়ো </h2>
+                        <p class="text-xs text-amber-700 font-medium">হৃদয়ের গভীর থেকে লেখা</p>
+                    </div>
+                </div>
+                <span class="text-2xl">🌹</span>
+            </div>
+
+            <!-- নিচের প্যারাগ্রাফগুলোতে তোমার মনের কথাগুলো এডিট করতে পারো -->
+            <div class="space-y-4 text-pink-950/90 text-base sm:text-[17px] leading-relaxed font-normal">
+                <p class="font-semibold text-pink-800 text-lg">
+                    শুভ জন্মদিন রে সোহানী !
+                </p>
+                <p>
+                    আজকের দিনটা শুধু তোমার জীবনের স্পেশাল দিন না, আমারও একটা স্পেশাল দিন—আমার সোহানীর জন্মদিন 🥰।
+                </p>
+                <p>
+                    আজ কাছে গিয়ে কিছু দিতে পারলাম না বলে একটু খারাপ লাগছে, তবে যেদিন সুযোগ পাবো, আজকে কথা দিলাম—জীবনের সেরা উপহারটা তোমায় দেবো আর একসাথে সেলিব্রিট করবো সোহানী। ইনশাআল্লাহ 🥰
+                </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-amber-200/70 flex items-center justify-between text-xs text-pink-700 font-semibold">
+                <span>আছি তোমার পাশে☺️...</span>
+                <span class="text-amber-600">✨ ভালোবাসা অবিরাম ✨</span>
+            </div>
+        </section>
+
+        <!-- 5. 4 Interactive Flip Cards (Promise Cards) -->
+        <!-- নিচের ৪টি কার্ডের লেখাগুলো তোমার নিজের মতো বদলাতে পারো -->
+        <section class="space-y-4 reveal-section">
+            <div class="text-center">
+                <h2 class="romantic-title text-3xl text-pink-900">ভালোবাসার ছোট্ট কিছু প্রমিস 💝</h2>
+                <p class="text-xs sm:text-sm text-pink-700/80 mt-1">প্রতিটি কার্ডে ট্যাপ করে ভেতরের কথাগুলো দেখে নাও সোহানী।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- প্রমিস কার্ড ১ -->
+                <div class="promise-card" onclick="this.classList.toggle('flipped')">
+                    <div class="promise-inner">
+                        <div class="promise-front">
+                            <span class="text-3xl mb-2">🎁</span>
+                            <h3 class="font-bold text-pink-900 text-base">প্রমিস #১: সেরা উপহার</h3>
+                            <span class="text-xs text-amber-600 mt-1 font-medium">ট্যাপ করে খোলো ✨</span>
+                        </div>
+                        <div class="promise-back">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                দেখা হলেই তোমার জন্য নিজ হাতে সাজানো সবচেয়ে সুন্দর সারপ্রাইজ উপহারটা তুলে দেবো, ইনশাআল্লাহ! 🎀
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- প্রমিস কার্ড ২ -->
+                <div class="promise-card" onclick="this.classList.toggle('flipped')">
+                    <div class="promise-inner">
+                        <div class="promise-front">
+                            <span class="text-3xl mb-2">🤲</span>
+                            <h3 class="font-bold text-pink-900 text-base">প্রমিস #২: প্রতিটি দোয়ায়</h3>
+                            <span class="text-xs text-amber-600 mt-1 font-medium">ট্যাপ করে খোলো ✨</span>
+                        </div>
+                        <div class="promise-back">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                দূরে থাকি বা কাছে—আমার প্রতিদিনের প্রতিটি দোয়া আর প্রার্থনায় সবার আগে তুমিই থাকবে সোহানী। 🌸
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- প্রমিস কার্ড ৩ -->
+                <div class="promise-card" onclick="this.classList.toggle('flipped')">
+                    <div class="promise-inner">
+                        <div class="promise-front">
+                            <span class="text-3xl mb-2">😊</span>
+                            <h3 class="font-bold text-pink-900 text-base">প্রমিস #৩: তোমার হাসি</h3>
+                            <span class="text-xs text-amber-600 mt-1 font-medium">ট্যাপ করে খোলো ✨</span>
+                        </div>
+                        <div class="promise-back">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                সবসময় চেষ্টা করবো তোমার মুখের এই মিষ্টি হাসিটা ধরে রাখতে, কোনো মন খারাপ তোমায় ছুঁতে দেবো না। ইনশাআল্লাহ।  💖
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- প্রমিস কার্ড ৪ -->
+                <div class="promise-card" onclick="this.classList.toggle('flipped')">
+                    <div class="promise-inner">
+                        <div class="promise-front">
+                            <span class="text-3xl mb-2">🥂</span>
+                            <h3 class="font-bold text-pink-900 text-base">প্রমিস #৪: স্পেশাল সেলিব্রেশন</h3>
+                            <span class="text-xs text-amber-600 mt-1 font-medium">ট্যাপ করে খোলো ✨</span>
+                        </div>
+                        <div class="promise-back">
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">
+                                আজকের বাকি থাকা সেলিব্রেশনটা আমরা সামনাসামনি বসে দ্বিগুণ আনন্দে উদযাপন করবো সোহানী! 🎂✨
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Send Love Button -->
+        <section class="luxury-card rounded-3xl p-6 text-center reveal-section">
+            <p class="text-pink-900 font-medium text-sm sm:text-base mb-4">
+                দূর থেকে তোমার জন্য এক আকাশ ভালোবাসা পাঠালাম... নিচের বাটনে ট্যাপ করো!
+            </p>
+            <button onclick="showerLove()"
+                class="px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 via-pink-600 to-amber-500 text-white font-bold text-base shadow-xl shadow-pink-500/30 active:scale-95 transition transform hover:-translate-y-0.5">
+                ভালোবাসা পাঠাও ❤️
+            </button>
+            <p id="love-counter-text" class="text-xs text-amber-700 font-semibold mt-3 h-4"></p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-pink-800/75 pt-2 pb-6">
+            <p>শুভ জন্মদিন সোহানী (হানী) ❤️ • চিরকাল ভালো থেকো</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- 1. Background Floating Hearts & Petals ---
+        function createFloatingElements() {
+            const container = document.getElementById('floating-bg');
+            const symbols = ['❤️', '💖', '🌸', '✨', '💕', '🌷'];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-item';
+                el.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+                el.style.animationDuration = (Math.random() * 8 + 9) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(el);
+            }
+        }
+        createFloatingElements();
+
+        // --- 2. Custom Song (song.mp3) + Fallback Melody ---
+        const bgMusic = document.getElementById('bgMusic');
+        let isPlaying = false;
+        let useFallback = false;
+        let audioCtx = null;
+        let melodyTimeout = null;
+
+        const fallbackNotes = [
+            { f: 261.63, d: 0.4 }, { f: 261.63, d: 0.4 }, { f: 293.66, d: 0.8 }, { f: 261.63, d: 0.8 }, { f: 349.23, d: 0.8 }, { f: 329.63, d: 1.4 },
+            { f: 261.63, d: 0.4 }, { f: 261.63, d: 0.4 }, { f: 293.66, d: 0.8 }, { f: 261.63, d: 0.8 }, { f: 392.00, d: 0.8 }, { f: 349.23, d: 1.4 },
+            { f: 261.63, d: 0.4 }, { f: 261.63, d: 0.4 }, { f: 523.25, d: 0.8 }, { f: 440.00, d: 0.8 }, { f: 349.23, d: 0.8 }, { f: 329.63, d: 0.8 }, { f: 293.66, d: 1.4 },
+            { f: 466.16, d: 0.4 }, { f: 466.16, d: 0.4 }, { f: 440.00, d: 0.8 }, { f: 349.23, d: 0.8 }, { f: 392.00, d: 0.8 }, { f: 349.23, d: 1.6 }
+        ];
+
+        bgMusic.addEventListener('error', () => {
+            useFallback = true;
+        });
+
+        function playFallbackMelody(index = 0) {
+            if (!isPlaying || !useFallback) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const note = fallbackNotes[index];
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(note.f, audioCtx.currentTime);
+
+            const now = audioCtx.currentTime;
+            const durationSec = note.d * 0.55;
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + durationSec + 0.05);
+
+            const nextIndex = (index + 1) % fallbackNotes.length;
+            const pauseAfter = nextIndex === 0 ? 1500 : durationSec * 1000;
+            melodyTimeout = setTimeout(() => playFallbackMelody(nextIndex), pauseAfter);
+        }
+
+        function startAudio() {
+            isPlaying = true;
+            updateMusicButton(true);
+
+            if (!useFallback) {
+                bgMusic.volume = 1.0;
+                const playPromise = bgMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        useFallback = true;
+                        playFallbackMelody(0);
+                    });
+                }
+            } else {
+                playFallbackMelody(0);
+            }
+        }
+
+        function updateMusicButton(playing) {
+            const btnIcon = document.getElementById('music-icon');
+            const btnLabel = document.getElementById('music-label');
+            if (playing) {
+                btnIcon.innerText = '🎵';
+                btnLabel.innerText = 'গান চলছে';
+            } else {
+                btnIcon.innerText = '🔇';
+                btnLabel.innerText = 'গান বন্ধ';
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                isPlaying = false;
+                bgMusic.pause();
+                clearTimeout(melodyTimeout);
+                updateMusicButton(false);
+            } else {
+                startAudio();
+            }
+        }
+
+        // --- 3. Open Gift Box Surprise ---
+        function openSurprise() {
+            const entryScreen = document.getElementById('entry-screen');
+            const mainContent = document.getElementById('main-content');
+            const musicBtn = document.getElementById('music-toggle');
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 95,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ['#ec4899', '#f43f5e', '#fbbf24', '#f59e0b', '#fbcfe8']
+                });
+            }
+
+            // Start custom song.mp3 immediately on user tap
+            startAudio();
+
+            entryScreen.classList.add('hidden-screen');
+            setTimeout(() => {
+                entryScreen.style.display = 'none';
+                mainContent.classList.remove('hidden');
+                musicBtn.classList.remove('hidden');
+                musicBtn.classList.add('flex');
+
+                const sections = document.querySelectorAll('.reveal-section');
+                sections.forEach((sec, idx) => {
+                    setTimeout(() => sec.classList.add('visible'), idx * 200);
+                });
+            }, 650);
+        }
+
+        // --- 4. Interactive Birthday Cake Blow Candles ---
+        let candlesBlown = false;
+
+        function blowCandles() {
+            if (candlesBlown) {
+                fireCelebrationFireworks();
+                return;
+            }
+            candlesBlown = true;
+
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById('flame-' + i).classList.add('blown-out');
+                document.getElementById('smoke-' + i).classList.add('rising');
+            }
+
+            document.getElementById('cake-subtitle').innerText = 'উইশ সম্পন্ন হয়েছে! শুভ জন্মদিন আমার ময়না 🥳❤️';
+            const btn = document.getElementById('blow-btn');
+            btn.innerHTML = '<span>আবারও সেলিব্রেট করো 🎉</span>';
+            document.getElementById('wish-granted-msg').classList.remove('hidden');
+
+            fireCelebrationFireworks();
+        }
+
+        function fireCelebrationFireworks() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#ec4899', '#fbbf24', '#f43f5e', '#fde047', '#ffffff'];
+            confetti({ particleCount: 85, angle: 60, spread: 65, origin: { x: 0, y: 0.65 }, colors });
+            confetti({ particleCount: 85, angle: 120, spread: 65, origin: { x: 1, y: 0.65 }, colors });
+            setTimeout(() => {
+                confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 }, colors });
+            }, 350);
+        }
+
+        // --- 5. Send Love Button ---
+        let loveCount = 0;
+        function showerLove() {
+            loveCount++;
+            document.getElementById('love-counter-text').innerText = `ময়নার জন্য ${loveCount}x একরাশ ভালোবাসা পাঠানো হয়েছে ❤️✨`;
+
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 60,
+                    spread: 85,
+                    origin: { y: 0.75 },
+                    colors: ['#ec4899', '#db2777', '#f43f5e', '#fbbf24']
+                });
+            }
+
+            const container = document.getElementById('floating-bg');
+            const hearts = ['❤️', '💖', '🥰', '💕', '💝'];
+            for (let i = 0; i < 16; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-item';
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = (10 + Math.random() * 80) + 'vw';
+                heart.style.fontSize = (Math.random() * 16 + 20) + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 3.5) + 's';
+                container.appendChild(heart);
+                setTimeout(() => heart.remove(), 6500);
+            }
+        }
+    </script>
+</body>
+</html>
